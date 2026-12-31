@@ -1,22 +1,14 @@
-# MemoryLeakFix  
-### A mod that fixes multiple memory leaks in minecraft. Both server-side & client-side  
-  
-For the best performance & memory usage, I recommend using this mod with:  
-- [lithium-fabric](https://github.com/CaffeineMC/lithium-fabric) - The best general performance mod  
-- [FerriteCore](https://github.com/malte0811/FerriteCore) - Memory usage optimizations 
-  
-  
-**Memory Leak Explanations:** https://github.com/fxmorin/memoryLeakFix/wiki/Current-Fixes  
+# Memory Leak Fix 1.21.1 Fabric Port
 
-### My other optimization/bugfix mods:  
-* [MoreCulling](https://github.com/fxmorin/MoreCulling) - Client-side blockstate culling optimization  
-* [Carpet-Fixes](https://github.com/fxmorin/carpet-fixes) - Largest Server-Side Bug fixing mod  
-* [Blanket](https://github.com/BlanketMC/blanket-client-tweaks) - Client-side tweaks/fixes  
+An unofficial Fabric 1.21.1 port of [Memory Leak Fix](https://github.com/fxmorin/memoryLeakFix) by FX - PR0CESS.
 
----
-  
-Feel free to contribute to the project!  
-I'm also fine if you use this mod in your modpacks, just make sure to mention it.  
+## License and attribution
 
-However I don't allow clients or other mods to merge this mod without permission, if you would like to use this mod in your client or another mod please contact me.
+This port is distributed under the original LGPL-2.1-only license. The upstream project and copyright notices are preserved in `LICENSE`.
 
+## Port scope
+
+The port keeps the original leak fixes and mixin configuration while updating the build and Fabric packaging for Minecraft 1.21.1. Fabric-only platform calls are wired directly to Fabric Loader in this release.
+
+Source: https://github.com/JustHari01/MemoryLeakFix-1.21.1-Fabric-Port
+Upstream source: https://github.com/fxmorin/memoryLeakFix

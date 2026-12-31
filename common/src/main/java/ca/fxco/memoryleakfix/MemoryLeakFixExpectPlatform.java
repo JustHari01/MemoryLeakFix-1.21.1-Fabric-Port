@@ -1,27 +1,11 @@
 package ca.fxco.memoryleakfix;
-
-import dev.architectury.injectables.annotations.ExpectPlatform;
-
+import net.fabricmc.loader.api.FabricLoader;
+import net.fabricmc.loader.api.Version;
+import net.fabricmc.loader.api.VersionParsingException;
 public class MemoryLeakFixExpectPlatform {
-
-    @ExpectPlatform
-    public static boolean isModLoaded(String id) {
-        // Just throw an error, the content should get replaced at runtime.
-        throw new AssertionError();
-    }
-
-    @ExpectPlatform
-    public static int compareMinecraftToVersion(String version) {
-        throw new AssertionError();
-    }
-
-    @ExpectPlatform
-    public static String getMappingType() {
-        throw new AssertionError();
-    }
-
-    @ExpectPlatform
-    public static boolean isDevEnvironment() {
-        throw new AssertionError();
-    }
+ public static boolean isModLoaded(String id){ return FabricLoader.getInstance().isModLoaded(id); }
+ public static int compareMinecraftToVersion(String version){ try { return FabricLoader.getInstance().getModContainer("minecraft").get().getMetadata().getVersion().compareTo(Version.parse(version)); } catch (VersionParsingException e) { throw new IllegalArgumentException(e); } }
+ public static String getMappingType(){ return "fabric"; }
+ public static boolean isDevEnvironment(){ return FabricLoader.getInstance().isDevelopmentEnvironment(); }
 }
+
